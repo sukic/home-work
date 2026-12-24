@@ -1,0 +1,21 @@
+# Volitelné: zamčení souborů aplikace heslem přímo na hostingu (Apache).
+# Data jsou chráněná heslem domácnosti i bez tohoto souboru – tohle skryje jen samotné HTML/JS.
+# ⚠️ U aplikace přidané na plochu (hlavně iPhone) se prohlížečové heslo může opakovaně ptát
+#    a rozbít offline režim. Doporučuji vyzkoušet, než to nasadíš celé rodině.
+#
+# Použití:
+#   1. Vytvoř soubor .htpasswd (např. generátorem „htpasswd generator“) MIMO veřejnou složku.
+#   2. Uprav cestu níže na absolutní cestu k .htpasswd (zjistíš u hostingu).
+#   3. Přejmenuj tento soubor na .htaccess.
+
+AuthType Basic
+AuthName "Domaci prace"
+AuthUserFile /cesta/k/.htpasswd
+Require valid-user
+
+# Service worker a config se nemají cachovat, ať se aktualizace projeví hned
+<IfModule mod_headers.c>
+<FilesMatch "^(sw\.js|config\.js)$">
+  Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
